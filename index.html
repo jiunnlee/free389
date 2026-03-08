@@ -54,7 +54,7 @@ opacity:.85;
 margin-bottom:40px;
 }
 
-/* 翻頁鐘 */
+/* 倒數時鐘 */
 
 .clock{
 margin:50px auto;
@@ -62,13 +62,11 @@ display:flex;
 justify-content:center;
 }
 
-/* 控制翻頁鐘尺寸 */
+/* 控制翻頁鐘大小 */
 
 .flip-clock-wrapper{
 font-size:28px;
 }
-
-/* 手機版翻頁鐘 */
 
 @media (max-width:768px){
 
@@ -91,8 +89,6 @@ margin-top:40px;
 min-height:240px;
 }
 
-/* 手機散文 */
-
 @media (max-width:768px){
 
 .essay{
@@ -114,7 +110,7 @@ background:#f1d57a;
 cursor:pointer;
 }
 
-/* 飛鳥 */
+/* 飛鳥動畫 */
 
 .bird{
 position:fixed;
@@ -202,7 +198,7 @@ margin-top:20px;
 
 <audio id="bgm" loop>
 
-<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c6f0c2e7b.mp3">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 
 </audio>
 
@@ -212,7 +208,7 @@ margin-top:20px;
 
 <script>
 
-/* 倒數 */
+/* 倒數計算 */
 
 var release = new Date("2026-05-31").getTime()/1000;
 var now = new Date().getTime()/1000;
@@ -224,13 +220,23 @@ clockFace:'DailyCounter',
 countdown:true
 });
 
-/* 音樂 */
+/* 音樂播放 */
 
 function playMusic(){
-document.getElementById("bgm").play()
+
+var music = document.getElementById("bgm");
+
+music.muted=false;
+
+music.play().catch(function(e){
+
+console.log("播放失敗",e);
+
+});
+
 }
 
-/* 打字效果 */
+/* 散文打字效果 */
 
 var text = `在時間的長河裡，有些日子顯得格外漫長。
 
@@ -274,11 +280,15 @@ typing();
 /* 分享 */
 
 function shareLine(){
+
 window.open("https://social-plugins.line.me/lineit/share?url="+location.href)
+
 }
 
 function shareFB(){
+
 window.open("https://www.facebook.com/sharer/sharer.php?u="+location.href)
+
 }
 
 </script>
