@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>自由倒數｜吳旭凱 #389</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/flipclock@0.7.8/compiled/flipclock.css">
+
+<style>
+
+body{
+margin:0;
+font-family:"Noto Sans TC",sans-serif;
+background:#000;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* 星空背景 */
+
+#stars{
+position:fixed;
+width:100%;
+height:100%;
+background:black url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:stars 180s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+from{background-position:0 0;}
+to{background-position:10000px 5000px;}
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px 20px;
+}
+
+h1{
+font-size:42px;
+letter-spacing:3px;
+}
+
+.subtitle{
+opacity:.85;
+margin-bottom:40px;
+}
+
+/* 翻頁鐘 */
+
+.clock{
+margin:50px auto;
+display:flex;
+justify-content:center;
+}
+
+/* 控制翻頁鐘尺寸 */
+
+.flip-clock-wrapper{
+font-size:28px;
+}
+
+/* 手機版翻頁鐘 */
+
+@media (max-width:768px){
+
+.flip-clock-wrapper{
+font-size:16px;
+}
+
+}
+
+/* 散文 */
+
+.essay{
+font-size:26px;
+line-height:2.1;
+text-align:left;
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:15px;
+margin-top:40px;
+min-height:240px;
+}
+
+/* 手機散文 */
+
+@media (max-width:768px){
+
+.essay{
+font-size:20px;
+padding:25px;
+}
+
+}
+
+/* 按鈕 */
+
+button{
+margin-top:25px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#f1d57a;
+cursor:pointer;
+}
+
+/* 飛鳥 */
+
+.bird{
+position:fixed;
+top:25%;
+left:-200px;
+font-size:40px;
+animation:fly 28s linear infinite;
+transform:scaleX(-1);
+}
+
+@keyframes fly{
+
+0%{
+left:-200px;
+top:25%;
+}
+
+25%{
+top:18%;
+}
+
+50%{
+top:22%;
+}
+
+75%{
+top:17%;
+}
+
+100%{
+left:120%;
+top:20%;
+}
+
+}
+
+footer{
+margin-top:40px;
+opacity:0.7;
+}
+
+.share{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="bird">🕊</div>
+
+<div class="container">
+
+<h1>自由倒數</h1>
+
+<div class="subtitle">
+等待重見天日的那一刻
+</div>
+
+<div class="clock"></div>
+
+<p>預計釋放日期：2026年5月31日</p>
+
+<button onclick="playMusic()">播放背景音樂</button>
+
+<div class="essay" id="essay"></div>
+
+<div class="share">
+
+<button onclick="shareLine()">LINE分享</button>
+
+<button onclick="shareFB()">Facebook分享</button>
+
+</div>
+
+<footer>
+等待自由的日子
+</footer>
+
+</div>
+
+<audio id="bgm" loop>
+
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c6f0c2e7b.mp3">
+
+</audio>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/flipclock@0.7.8/compiled/flipclock.min.js"></script>
+
+<script>
+
+/* 倒數 */
+
+var release = new Date("2026-05-31").getTime()/1000;
+var now = new Date().getTime()/1000;
+
+var diff = release-now;
+
+$('.clock').FlipClock(diff,{
+clockFace:'DailyCounter',
+countdown:true
+});
+
+/* 音樂 */
+
+function playMusic(){
+document.getElementById("bgm").play()
+}
+
+/* 打字效果 */
+
+var text = `在時間的長河裡，有些日子顯得格外漫長。
+
+在台南看守所孝三18R舍房的那段日子，
+牆外的世界依然運轉，而朋友的牽掛從未停止。
+
+旭凱，
+最後這三個月，也許仍然不容易，
+但它同時也是一條正走向出口的道路。
+
+願你平安渡過每一個日夜，
+願意志如岩，願心境如海。
+
+當那一天來臨，
+陽光會再次落在你的肩上，
+自由的空氣會重新迎接你的呼吸。
+
+我們在外面等待，
+期待你歷劫歸來。
+
+—— 魏麗蓁・李峻峯・王振昌`;
+
+var i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("essay").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,90);
+
+}
+
+}
+
+typing();
+
+/* 分享 */
+
+function shareLine(){
+window.open("https://social-plugins.line.me/lineit/share?url="+location.href)
+}
+
+function shareFB(){
+window.open("https://www.facebook.com/sharer/sharer.php?u="+location.href)
+}
+
+</script>
+
+</body>
+</html>
