@@ -16,8 +16,8 @@ href="https://cdn.jsdelivr.net/npm/flipclock@0.7.8/compiled/flipclock.css">
 body{
 margin:0;
 font-family:"Noto Sans TC",sans-serif;
-background:#000;
-color:white;
+background:#020617;
+color:#e2e8f0;
 text-align:center;
 overflow-x:hidden;
 }
@@ -28,50 +28,53 @@ overflow-x:hidden;
 position:fixed;
 width:100%;
 height:100%;
-background:black url("https://www.transparenttextures.com/patterns/stardust.png");
-animation:stars 180s linear infinite;
+background:
+radial-gradient(circle at 20% 30%, #1e3a8a 0%, transparent 40%),
+radial-gradient(circle at 80% 70%, #7c3aed 0%, transparent 40%),
+#020617;
+animation:stars 120s linear infinite;
 z-index:-1;
 }
 
 @keyframes stars{
 from{background-position:0 0;}
-to{background-position:10000px 5000px;}
+to{background-position:2000px 1000px;}
 }
 
 .container{
-max-width:1000px;
+max-width:900px;
 margin:auto;
 padding:40px 20px;
 }
 
 h1{
-font-size:42px;
-letter-spacing:3px;
+font-size:44px;
+letter-spacing:4px;
+color:#facc15;
 }
 
 .subtitle{
-opacity:.85;
-margin-bottom:40px;
+opacity:.9;
+margin-bottom:30px;
+font-size:18px;
 }
 
-/* 倒數時鐘 */
+/* 倒數鐘 */
 
 .clock{
-margin:50px auto;
+margin:40px auto;
 display:flex;
 justify-content:center;
 }
 
-/* 控制翻頁鐘大小 */
-
 .flip-clock-wrapper{
-font-size:28px;
+font-size:24px;
 }
 
 @media (max-width:768px){
 
 .flip-clock-wrapper{
-font-size:16px;
+font-size:13px;
 }
 
 }
@@ -79,21 +82,21 @@ font-size:16px;
 /* 散文 */
 
 .essay{
-font-size:26px;
-line-height:2.1;
+font-size:24px;
+line-height:2;
 text-align:left;
-background:rgba(0,0,0,0.6);
-padding:40px;
+background:rgba(15,23,42,0.7);
+padding:35px;
 border-radius:15px;
 margin-top:40px;
-min-height:240px;
+min-height:220px;
 }
 
 @media (max-width:768px){
 
 .essay{
-font-size:20px;
-padding:25px;
+font-size:18px;
+padding:20px;
 }
 
 }
@@ -101,49 +104,39 @@ padding:25px;
 /* 按鈕 */
 
 button{
-margin-top:25px;
-padding:12px 25px;
+margin-top:20px;
+padding:12px 28px;
 font-size:18px;
 border:none;
-border-radius:10px;
-background:#f1d57a;
+border-radius:12px;
+background:linear-gradient(45deg,#facc15,#f59e0b);
+color:black;
+font-weight:bold;
 cursor:pointer;
+box-shadow:0 0 15px rgba(250,204,21,0.6);
+transition:0.3s;
 }
 
-/* 飛鳥動畫 */
+button:hover{
+transform:scale(1.05);
+}
+
+/* 飛鳥 */
 
 .bird{
 position:fixed;
 top:25%;
 left:-200px;
-font-size:40px;
-animation:fly 28s linear infinite;
+font-size:42px;
+animation:fly 30s linear infinite;
 transform:scaleX(-1);
 }
 
 @keyframes fly{
 
-0%{
-left:-200px;
-top:25%;
-}
-
-25%{
-top:18%;
-}
-
-50%{
-top:22%;
-}
-
-75%{
-top:17%;
-}
-
-100%{
-left:120%;
-top:20%;
-}
+0%{left:-200px;top:25%;}
+50%{top:20%;}
+100%{left:120%;top:23%;}
 
 }
 
@@ -178,7 +171,7 @@ margin-top:20px;
 
 <p>預計釋放日期：2026年5月31日</p>
 
-<button onclick="playMusic()">播放背景音樂</button>
+<button id="musicBtn" onclick="toggleMusic()">播放音樂</button>
 
 <div class="essay" id="essay"></div>
 
@@ -208,11 +201,10 @@ margin-top:20px;
 
 <script>
 
-/* 倒數計算 */
+/* 倒數 */
 
 var release = new Date("2026-05-31").getTime()/1000;
 var now = new Date().getTime()/1000;
-
 var diff = release-now;
 
 $('.clock').FlipClock(diff,{
@@ -220,23 +212,47 @@ clockFace:'DailyCounter',
 countdown:true
 });
 
-/* 音樂播放 */
-
-function playMusic(){
+/* 音樂控制 */
 
 var music = document.getElementById("bgm");
+var btn = document.getElementById("musicBtn");
 
-music.muted=false;
+function toggleMusic(){
 
-music.play().catch(function(e){
+if(music.paused){
 
-console.log("播放失敗",e);
+music.play();
+btn.innerText="停止音樂";
 
-});
+}else{
+
+music.pause();
+btn.innerText="播放音樂";
 
 }
 
-/* 散文打字效果 */
+}
+
+/* 離開頁面停止音樂 */
+
+document.addEventListener("visibilitychange",function(){
+
+if(document.hidden){
+
+music.pause();
+btn.innerText="播放音樂";
+
+}
+
+});
+
+window.addEventListener("beforeunload",function(){
+
+music.pause();
+
+});
+
+/* 打字散文 */
 
 var text = `在時間的長河裡，有些日子顯得格外漫長。
 
@@ -269,7 +285,7 @@ document.getElementById("essay").innerHTML+=text.charAt(i);
 
 i++;
 
-setTimeout(typing,90);
+setTimeout(typing,85);
 
 }
 
